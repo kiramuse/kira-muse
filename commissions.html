@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commissions & Inquiries | Kira Muse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">KIRA <span>MUSE</span></a>
+      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="partners.html">Partners</a>
+        <a href="commissions.html">Commissions</a>
+        <a href="about.html">About</a>
+        <a href="commissions.html" class="nav-cta">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.5rem 1.5rem 2rem;">
+    <h1 class="hero-tagline">Commissions & Inquiries</h1>
+    <p class="hero-sub">Custom original work, commercial projects, or help choosing the right pieces from the existing collection. All forms go directly to Kira Muse.</p>
+  </section>
+
+  <section class="section">
+    <div class="form-section">
+      <h2 class="section-title" style="text-align:left; margin-bottom:1.5rem;">Custom Commission or Commercial Project</h2>
+      <form action="https://formspree.io/f/mqpqvkbb" method="POST">
+        <input type="hidden" name="_subject" value="Kira Muse — Commission / Commercial Inquiry">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+          <label for="type">Inquiry Type</label>
+          <select id="type" name="type" required>
+            <option value="">Select one</option>
+            <option value="Custom Original Commission">Custom Original Commission</option>
+            <option value="Commercial / Office Project">Commercial / Office Project</option>
+            <option value="Beauty Salon or Creative Space">Beauty Salon or Creative Space</option>
+            <option value="Realtor / Staging Project">Realtor / Staging Project</option>
+            <option value="Interior Designer Collaboration">Interior Designer Collaboration</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="location">Location / City</label>
+          <input type="text" id="location" name="location" placeholder="Columbia, SC or other">
+        </div>
+        <div class="form-group">
+          <label for="message">Tell us about the project or space</label>
+          <textarea id="message" name="message" required placeholder="Room type, approximate size, mood, timeline, budget range if known..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Send Inquiry</button>
+        <p class="form-note">You will receive a confirmation email. Kira typically replies within 1–2 business days.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="concierge">
+    <div class="form-section">
+      <h2 class="section-title" style="text-align:left; margin-bottom:1.5rem;">Art Concierge — Product Recommendations</h2>
+      <p style="margin-bottom:1.5rem; color:var(--text-light);">Describe the room, client, or feeling you want. We will recommend real works from the existing Kira Muse collection (no invented pieces).</p>
+      <form action="https://formspree.io/f/mqpqvkbb" method="POST">
+        <input type="hidden" name="_subject" value="Kira Muse — Art Concierge Request">
+        <div class="form-group">
+          <label for="c-name">Your Name</label>
+          <input type="text" id="c-name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="space">Type of Space</label>
+          <select id="space" name="space" required>
+            <option value="">Select one</option>
+            <option value="Living Room">Living Room</option>
+            <option value="Bedroom">Bedroom</option>
+            <option value="Entry / Hallway">Entry / Hallway</option>
+            <option value="Office / Workspace">Office / Workspace</option>
+            <option value="Beauty Salon / Studio">Beauty Salon / Studio</option>
+            <option value="Commercial Lobby / Waiting">Commercial Lobby / Waiting</option>
+            <option value="Staging for Sale">Staging for Sale</option>
+            <option value="Gift">Gift</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mood">Desired Mood or Feeling</label>
+          <input type="text" id="mood" name="mood" placeholder="e.g. calm & layered, bold & feminine, cultural warmth...">
+        </div>
+        <div class="form-group">
+          <label for="details">Additional details</label>
+          <textarea id="details" name="details" placeholder="Wall color, size constraints, budget range, existing furniture style, etc."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Request Recommendations</button>
+        <p class="form-note">Recommendations will only include actual works currently available on the Kira Muse Pixels storefront.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Kira Muse</h4>
+        <p>Independent contemporary art and lifestyle décor. Columbia, South Carolina · Serving clients nationwide.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <p><a href="shop.html">Full Catalog</a><br>
+        <a href="residential.html">Residential</a><br>
+        <a href="commercial.html">Commercial</a></p>
+      </div>
+      <div>
+        <h4>Work With Us</h4>
+        <p><a href="partners.html">Realtor & Designer Partners</a><br>
+        <a href="commissions.html">Commissions</a></p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <p><a href="https://fineartamerica.com/profiles/kira-muse" target="_blank" rel="noopener">Pixels Storefront</a><br>
+        <a href="about.html">About</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Kira Muse. All original artwork remains the sole property of the artist.</div>
+  </footer>
+  <script>
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => document.querySelector('.nav').classList.remove('open'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Kira Muse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">KIRA <span>MUSE</span></a>
+      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="partners.html">Partners</a>
+        <a href="commissions.html">Commissions</a>
+        <a href="about.html">About</a>
+        <a href="commissions.html" class="nav-cta">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.5rem 1.5rem 2.5rem;">
+    <h1 class="hero-tagline">Full Catalog</h1>
+    <p class="hero-sub">Every available work by Kira Muse lives on Fine Art America / Pixels. Choose size, material and framing there for accurate pricing and secure checkout.</p>
+    <div class="hero-buttons">
+      <a href="https://fineartamerica.com/profiles/kira-muse" class="btn btn-primary" target="_blank" rel="noopener">Open Full Catalog on Pixels</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">Featured Works</h2>
+    <p class="section-intro">Direct links to the six featured pieces. All other works are available through the full catalog button above.</p>
+    <div class="featured-grid">
+      <article class="art-card">
+        <div class="art-card-image">Intricate Identity</div>
+        <div class="art-card-body">
+          <h3 class="art-card-title">Intricate Identity</h3>
+          <a href="https://fineartamerica.com/featured/intricate-identity-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
+        </div>
+      </article>
+      <article class="art-card">
+        <div class="art-card-image">Her Crown</div>
+        <div class="art-card-body">
+          <h3 class="art-card-title">Her Crown</h3>
+          <a href="https://fineartamerica.com/featured/her-crown-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
+        </div>
+      </article>
+      <article class="art-card">
+        <div class="art-card-image">Goddess with Floral Crown</div>
+        <div class="art-card-body">
+          <h3 class="art-card-title">Goddess with Floral Crown</h3>
+          <a href="https://fineartamerica.com/featured/goddess-with-floral-crown-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
+        </div>
+      </article>
+      <article class="art-card">
+        <div class="art-card-image">Mother and Child Embrace</div>
+        <div class="art-card-body">
+          <h3 class="art-card-title">Mother and Child Embrace</h3>
+          <a href="https://fineartamerica.com/featured/mother-and-child-embrace-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
+        </div>
+      </article>
+      <article class="art-card">
+        <div class="art-card-image">Cozy Laundry Day in the Living Room</div>
+        <div class="art-card-body">
+          <h3 class="art-card-title">Cozy Laundry Day in the Living Room</h3>
+          <a href="https://fineartamerica.com/featured/cozy-laundry-day-in-the-living-room-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
+        </div>
+      </article>
+      <article class="art-card">
+        <div class="art-card-image">Electric Hearts</div>
+        <div class="art-card-body">
+          <h3 class="art-card-title">Electric Hearts</h3>
+          <a href="https://fineartamerica.com/featured/electric-hearts-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Kira Muse</h4>
+        <p>Independent contemporary art and lifestyle décor. Columbia, South Carolina · Serving clients nationwide.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <p><a href="shop.html">Full Catalog</a><br>
+        <a href="residential.html">Residential</a><br>
+        <a href="commercial.html">Commercial</a></p>
+      </div>
+      <div>
+        <h4>Work With Us</h4>
+        <p><a href="partners.html">Realtor & Designer Partners</a><br>
+        <a href="commissions.html">Commissions</a></p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <p><a href="https://fineartamerica.com/profiles/kira-muse" target="_blank" rel="noopener">Pixels Storefront</a><br>
+        <a href="about.html">About</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Kira Muse. All original artwork remains the sole property of the artist.</div>
+  </footer>
+  <script>
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => document.querySelector('.nav').classList.remove('open'));
+    });
+  </script>
+</body>
+</html>

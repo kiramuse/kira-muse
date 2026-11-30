@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realtor & Designer Partners | Kira Muse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">KIRA <span>MUSE</span></a>
+      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="partners.html">Partners</a>
+        <a href="commissions.html">Commissions</a>
+        <a href="about.html">About</a>
+        <a href="commissions.html" class="nav-cta">Inquire</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding: 3.5rem 1.5rem 2.5rem;">
+    <h1 class="hero-tagline">Realtor & Interior Designer Partners</h1>
+    <p class="hero-sub">A simple, professional way to bring original art into the homes and projects you work on — without extra complexity.</p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-title">How Partnership Works</h2>
+    <div class="audience-grid">
+      <div class="audience-card">
+        <h3>For Realtors & Stagers</h3>
+        <p>Use Kira Muse works to help properties feel more desirable and move faster. We can recommend pieces by room type and price range, and support both temporary staging and permanent placement for new homeowners.</p>
+        <a href="commissions.html" class="btn btn-primary">Start a Conversation</a>
+      </div>
+      <div class="audience-card">
+        <h3>For Interior Designers</h3>
+        <p>Source distinctive, culture-rich abstract works for residential and light commercial projects. Trade-friendly communication and the ability to request recommendations or custom commissions for specific clients.</p>
+        <a href="commissions.html" class="btn btn-primary">Start a Conversation</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="text-align:center;">
+    <h2 class="section-title">Ready to collaborate?</h2>
+    <p class="section-intro">Tell us about the properties or projects you handle. We will respond with clear next steps and available options.</p>
+    <a href="commissions.html" class="btn btn-primary">Partner Inquiry Form</a>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Kira Muse</h4>
+        <p>Independent contemporary art and lifestyle décor. Columbia, South Carolina · Serving clients nationwide.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <p><a href="shop.html">Full Catalog</a><br>
+        <a href="residential.html">Residential</a><br>
+        <a href="commercial.html">Commercial</a></p>
+      </div>
+      <div>
+        <h4>Work With Us</h4>
+        <p><a href="partners.html">Realtor & Designer Partners</a><br>
+        <a href="commissions.html">Commissions</a></p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <p><a href="https://fineartamerica.com/profiles/kira-muse" target="_blank" rel="noopener">Pixels Storefront</a><br>
+        <a href="about.html">About</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Kira Muse. All original artwork remains the sole property of the artist.</div>
+  </footer>
+  <script>
+    document.querySelectorAll('.nav a').forEach(link => {
+      link.addEventListener('click', () => document.querySelector('.nav').classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
