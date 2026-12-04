@@ -9,6 +9,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .art-card-image {
+      aspect-ratio: 4/5;
+      background: #f0ebe6;
+      overflow: hidden;
+    }
+    .art-card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+  </style>
 </head>
 <body>
 
@@ -43,55 +56,67 @@
     
     <div class="featured-grid">
       <article class="art-card">
-        <div class="art-card-image">Intricate Identity<br><small>View on Pixels →</small></div>
+        <div class="art-card-image">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/intricate-identity-kira-muse.jpg" alt="Intricate Identity by Kira Muse">
+        </div>
         <div class="art-card-body">
           <h3 class="art-card-title">Intricate Identity</h3>
-          <p class="art-card-meta">Abstract acrylic · Available as prints & décor</p>
+          <p class="art-card-meta">Mixed Media · Available as prints & décor</p>
           <a href="https://fineartamerica.com/featured/intricate-identity-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
 
       <article class="art-card">
-        <div class="art-card-image">Her Crown<br><small>View on Pixels →</small></div>
+        <div class="art-card-image">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/her-crown-kira-muse.jpg" alt="Her Crown by Kira Muse">
+        </div>
         <div class="art-card-body">
           <h3 class="art-card-title">Her Crown</h3>
-          <p class="art-card-meta">Abstract acrylic · Available as prints & décor</p>
+          <p class="art-card-meta">Painting · Available as prints & décor</p>
           <a href="https://fineartamerica.com/featured/her-crown-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
 
       <article class="art-card">
-        <div class="art-card-image">Goddess with Floral Crown<br><small>View on Pixels →</small></div>
+        <div class="art-card-image">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/goddess-with-floral-crown-kira-muse.jpg" alt="Goddess with Floral Crown by Kira Muse">
+        </div>
         <div class="art-card-body">
           <h3 class="art-card-title">Goddess with Floral Crown</h3>
-          <p class="art-card-meta">Abstract acrylic · Available as prints & décor</p>
+          <p class="art-card-meta">Painting · Available as prints & décor</p>
           <a href="https://fineartamerica.com/featured/goddess-with-floral-crown-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
 
       <article class="art-card">
-        <div class="art-card-image">Mother and Child Embrace<br><small>View on Pixels →</small></div>
+        <div class="art-card-image">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/mother-and-child-embrace-kira-muse.jpg" alt="Mother and Child Embrace by Kira Muse">
+        </div>
         <div class="art-card-body">
           <h3 class="art-card-title">Mother and Child Embrace</h3>
-          <p class="art-card-meta">Abstract acrylic · Available as prints & décor</p>
+          <p class="art-card-meta">Mixed Media · Available as prints & décor</p>
           <a href="https://fineartamerica.com/featured/mother-and-child-embrace-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
 
       <article class="art-card">
-        <div class="art-card-image">Cozy Laundry Day in the Living Room<br><small>View on Pixels →</small></div>
+        <div class="art-card-image">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/cozy-laundry-day-in-the-living-room-kira-muse.jpg" alt="Cozy Laundry Day in the Living Room by Kira Muse">
+        </div>
         <div class="art-card-body">
           <h3 class="art-card-title">Cozy Laundry Day in the Living Room</h3>
-          <p class="art-card-meta">Abstract acrylic · Available as prints & décor</p>
+          <p class="art-card-meta">Painting · Available as prints & décor</p>
           <a href="https://fineartamerica.com/featured/cozy-laundry-day-in-the-living-room-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
 
       <article class="art-card">
-        <div class="art-card-image">Electric Hearts<br><small>View on Pixels →</small></div>
+        <div class="art-card-image">
+          <img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/electric-hearts-kira-muse.jpg" alt="Electric Hearts by Kira Muse">
+        </div>
         <div class="art-card-body">
           <h3 class="art-card-title">Electric Hearts</h3>
-          <p class="art-card-meta">Abstract acrylic · Available as prints & décor</p>
+          <p class="art-card-meta">Painting · Available as prints & décor</p>
           <a href="https://fineartamerica.com/featured/electric-hearts-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
@@ -137,12 +162,12 @@
     <div class="audience-grid">
       <div class="audience-card">
         <h3>For Homeowners & Designers</h3>
-        <p>Original works and museum-quality prints that bring emotion, culture and quiet luxury into residential interiors. Easy to scale from a single statement piece to a whole-home collection.</p>
+        <p>Original works and museum-quality prints that bring emotion, culture and quiet luxury into residential interiors.</p>
         <a href="residential.html" class="btn btn-primary">Residential Overview</a>
       </div>
       <div class="audience-card">
         <h3>For Realtors, Salons & Commercial</h3>
-        <p>Art that helps properties sell, salons feel elevated, and offices feel human. Partnership options and volume-friendly commercial inquiries available.</p>
+        <p>Art that helps properties sell, salons feel elevated, and offices feel human.</p>
         <a href="commercial.html" class="btn btn-primary">Commercial Overview</a>
       </div>
     </div>
@@ -169,18 +194,16 @@
       <div>
         <h4>Work With Us</h4>
         <p><a href="partners.html">Realtor & Designer Partners</a><br>
-        <a href="commissions.html">Commissions</a><br>
-        <a href="commissions.html">Commercial Inquiries</a></p>
+        <a href="commissions.html">Commissions</a></p>
       </div>
       <div>
         <h4>Connect</h4>
         <p><a href="https://fineartamerica.com/profiles/kira-muse" target="_blank" rel="noopener">Pixels Storefront</a><br>
-        <a href="about.html">About Kira</a><br>
-        <a href="commissions.html">Contact</a></p>
+        <a href="about.html">About Kira</a></p>
       </div>
     </div>
     <div class="footer-bottom">
-      © 2026 Kira Muse. All original artwork remains the sole property of the artist. Site built for free hosting.
+      © 2026 Kira Muse. All original artwork remains the sole property of the artist.
     </div>
   </footer>
 
