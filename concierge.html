@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Muse Concierge | Kira Muse</title><meta name="description" content="Find Kira Muse artwork for your home, business or next gift with our free automated art guide."><link rel="stylesheet" href="styles.css"><style>
+.muse-main{max-width:940px;margin:auto;padding:2rem 1rem 3rem}.muse-panel{background:#fff;border:1px solid #dfd3c8;padding:clamp(1rem,4vw,2rem);margin:1.25rem 0}.muse-panel h2{margin-bottom:.8rem}.muse-panel p{margin:.6rem 0}.muse-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}.muse-options label{display:block;margin-bottom:.4rem;font-weight:600}.muse-options select{width:100%;font:inherit;padding:.7rem;border:1px solid #a99a8d;background:var(--warm-ivory);color:var(--espresso)}.muse-note{font-size:.88rem;color:var(--text-light)}.muse-match-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:1rem 0}.muse-match{border:1px solid #dfd3c8;padding:1rem}.muse-match img{width:100%;height:230px;object-fit:contain;background:var(--warm-ivory)}.muse-match .btn{font-size:.78rem;padding:.7rem;width:100%;text-align:center}.muse-panel details{padding:.8rem 0;border-top:1px solid #e8dfd8}.muse-panel summary{cursor:pointer;font-weight:600}.muse-main :focus-visible{outline:3px solid #956a48;outline-offset:3px}.muse-actions{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
+</style></head><body><header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">KIRA <span>MUSE</span></a>
+      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
+      <nav class="nav">
+        <a href="shop.html">Shop</a>
+        <a href="residential.html">Residential</a>
+        <a href="commercial.html">Commercial</a>
+        <a href="partners.html">Partners</a>
+        <a href="commissions.html">Commissions</a>
+        <a href="about.html">About</a>
+        <a href="commissions.html" class="nav-cta">Inquire</a>
+      </nav>
+    </div>
+  </header>
+<main class="muse-main"><section class="hero" style="padding:2rem 1rem"><h1 class="hero-tagline">Meet Muse Concierge</h1><p class="hero-sub">Art for spaces with personality. Discover pieces for your home, business or next gift.</p></section>
+<section class="muse-panel"><h2>Find your art match</h2><form id="muse-form"><div class="muse-options"><div><label for="muse-room">Where will the art live?</label><select id="muse-room"><option value="home">Living room or home</option><option value="bedroom">Bedroom or personal retreat</option><option value="salon">Salon, spa or boutique</option><option value="office">Office or creative studio</option><option value="gift">Gift or realtor closing gift</option><option value="commercial">Commercial project or design client</option></select></div><div><label for="muse-mood">What feeling do you want?</label><select id="muse-mood"><option value="bold">Bold and expressive</option><option value="calm">Warm and intimate</option><option value="elegant">Elegant and feminine</option><option value="playful">Playful and colorful</option><option value="family">Meaningful and personal</option></select></div><div><label for="muse-budget">Approximate budget</label><select id="muse-budget"><option value="browse">Just browsing</option><option value="small">Under $50</option><option value="medium">$50–$150</option><option value="large">$150–$500</option><option value="project">Over $500 / project budget</option></select></div></div><button class="btn btn-primary" style="margin-top:1rem" type="submit">Find my artwork</button></form><p class="muse-note">Our automated guide uses editorial matching rules, not generative AI. No personal information is needed. Budget guidance is not a price filter; check the shop for current prices and availability.</p><noscript><p>JavaScript is needed for instant recommendations. <a href="shop.html">Browse the collection instead.</a></p></noscript></section>
+<section class="muse-panel" id="muse-results" hidden aria-live="polite"><h2 tabindex="-1" id="muse-result-heading">Your curated suggestions</h2><p id="muse-budget-note"></p><div id="muse-matches" class="muse-match-grid"></div><div class="muse-actions"><a class="btn btn-secondary" href="https://kira-muse.pixels.com/" target="_blank" rel="noopener noreferrer">Browse full storefront</a><a class="btn btn-primary" href="commissions.html">Request personal help</a></div><p class="muse-note">These are styling suggestions from six featured works, not guaranteed inventory or quotes.</p></section>
+<section class="muse-panel"><h2>How can we help?</h2><details><summary>Where can I buy prints and décor?</summary><p>Browse the <a href="https://kira-muse.pixels.com/" target="_blank" rel="noopener noreferrer">Kira Muse storefront</a> for available formats and checkout.</p></details><details><summary>Do you offer commissions and commercial projects?</summary><p>Describe your project using the <a href="commissions.html">inquiry form</a>. The artist will confirm availability and pricing.</p></details><details><summary>What about realtor and designer partnerships?</summary><p>Visit our <a href="partners.html">partnership page</a> to explore collaboration and request more information.</p></details><details><summary>How can I check prices, shipping and delivery?</summary><p>Check the current product information and checkout options on the storefront. This guide cannot calculate live prices or delivery dates.</p></details></section></main><footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <h4>Kira Muse</h4>
+        <p>Independent contemporary art and lifestyle décor. Columbia, South Carolina · Serving clients nationwide.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <p><a href="shop.html">Full Catalog</a><br>
+        <a href="residential.html">Residential</a><br>
+        <a href="commercial.html">Commercial</a></p>
+      </div>
+      <div>
+        <h4>Work With Us</h4>
+        <p><a href="partners.html">Realtor & Designer Partners</a><br>
+        <a href="commissions.html">Commissions</a></p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <p><a href="https://fineartamerica.com/profiles/kira-muse" target="_blank" rel="noopener">Pixels Storefront</a><br>
+        <a href="about.html">About Kira</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2026 Kira Muse. All original artwork remains the sole property of the artist.
+    </div>
+  </footer>
+<script>
+const catalog=[{"image":"https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/intricate-identity-kira-muse.jpg","title":"Intricate Identity","url":"https://fineartamerica.com/featured/intricate-identity-kira-muse.html","rooms":["home","office","commercial"],"moods":["bold","elegant"],"why":"An expressive focal point for a space with personality."},{"image":"https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/her-crown-kira-muse.jpg","title":"Her Crown","url":"https://fineartamerica.com/featured/her-crown-kira-muse.html","rooms":["salon","bedroom","commercial"],"moods":["bold","elegant"],"why":"A portrait to consider for a confident, feminine setting."},{"image":"https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/goddess-with-floral-crown-kira-muse.jpg","title":"Goddess with Floral Crown","url":"https://fineartamerica.com/featured/goddess-with-floral-crown-kira-muse.html","rooms":["salon","bedroom","gift"],"moods":["elegant","playful"],"why":"A beauty-inspired selection for a personal or professional space."},{"image":"https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/mother-and-child-embrace-kira-muse.jpg","title":"Mother and Child Embrace","url":"https://fineartamerica.com/featured/mother-and-child-embrace-kira-muse.html","rooms":["home","gift","bedroom"],"moods":["family","calm"],"why":"A meaningful option for a family home or personal gift."},{"image":"https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/cozy-laundry-day-in-the-living-room-kira-muse.jpg","title":"Cozy Laundry Day in the Living Room","url":"https://fineartamerica.com/featured/cozy-laundry-day-in-the-living-room-kira-muse.html","rooms":["home","bedroom","gift"],"moods":["calm","family"],"why":"An everyday interior scene to consider for a relaxed setting."},{"image":"https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/electric-hearts-kira-muse.jpg","title":"Electric Hearts","url":"https://fineartamerica.com/featured/electric-hearts-kira-muse.html","rooms":["office","home","commercial","gift"],"moods":["playful","bold"],"why":"A playful statement piece to explore."}];
+const budgetText={"browse":"Compare available formats and sizes at the shop.","small":"Consider smaller prints or accessories. Check actual prices before ordering; no item is guaranteed to be under $50.","medium":"Compare print formats and sizes to find an option within your budget.","large":"Explore larger prints or request a quote for an original; availability and pricing vary.","project":"For a larger project, request a curated proposal and confirmed pricing."};
+function recommend(catalog,room,mood){return catalog.map((a,i)=>({...a,score:3*Number(a.rooms.includes(room))+3*Number(a.moods.includes(mood)),i})).sort((a,b)=>b.score-a.score||a.i-b.i).slice(0,3)}
+document.getElementById("muse-form").addEventListener("submit",e=>{e.preventDefault();const room=document.getElementById("muse-room").value,mood=document.getElementById("muse-mood").value,budget=document.getElementById("muse-budget").value;document.getElementById("muse-budget-note").textContent=budgetText[budget];const list=document.getElementById("muse-matches");list.replaceChildren();for(const a of recommend(catalog,room,mood)){const card=document.createElement("article");card.className="muse-match";const image=document.createElement("img");image.src=a.image;image.alt=a.title+" by Kira Muse";image.loading="lazy";image.addEventListener("error",()=>image.remove());const h=document.createElement("h3");h.textContent=a.title;const p=document.createElement("p");p.textContent=a.why;const link=document.createElement("a");link.className="btn btn-primary";link.href=a.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="View prices & formats";card.append(image,h,p,link);list.append(card)}document.getElementById("muse-results").hidden=false;document.getElementById("muse-result-heading").focus()});
+document.querySelectorAll(".nav a").forEach(link=>link.addEventListener("click",()=>document.querySelector(".nav").classList.remove("open")));
+</script></body></html>
