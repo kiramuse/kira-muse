@@ -8,6 +8,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .art-card-image { padding: 0; overflow: hidden; background: var(--warm-ivory); }
+    .art-card-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .art-card-image img[hidden], .image-fallback[hidden] { display: none; }
+    .image-fallback { padding: 1rem; }
+  </style>
 </head>
 <body>
   <header class="header">
@@ -39,42 +45,42 @@
     <p class="section-intro">Direct links to the six featured pieces. All other works are available through the full catalog button above.</p>
     <div class="featured-grid">
       <article class="art-card">
-        <div class="art-card-image">Intricate Identity</div>
+        <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/intricate-identity-kira-muse.jpg" alt="Intricate Identity by Kira Muse" loading="lazy" decoding="async"><span class="image-fallback" hidden>Preview unavailable — select View &amp; Purchase to see the artwork.</span></div>
         <div class="art-card-body">
           <h3 class="art-card-title">Intricate Identity</h3>
           <a href="https://fineartamerica.com/featured/intricate-identity-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
       <article class="art-card">
-        <div class="art-card-image">Her Crown</div>
+        <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/her-crown-kira-muse.jpg" alt="Her Crown by Kira Muse" loading="lazy" decoding="async"><span class="image-fallback" hidden>Preview unavailable — select View &amp; Purchase to see the artwork.</span></div>
         <div class="art-card-body">
           <h3 class="art-card-title">Her Crown</h3>
           <a href="https://fineartamerica.com/featured/her-crown-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
       <article class="art-card">
-        <div class="art-card-image">Goddess with Floral Crown</div>
+        <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/goddess-with-floral-crown-kira-muse.jpg" alt="Goddess with Floral Crown by Kira Muse" loading="lazy" decoding="async"><span class="image-fallback" hidden>Preview unavailable — select View &amp; Purchase to see the artwork.</span></div>
         <div class="art-card-body">
           <h3 class="art-card-title">Goddess with Floral Crown</h3>
           <a href="https://fineartamerica.com/featured/goddess-with-floral-crown-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
       <article class="art-card">
-        <div class="art-card-image">Mother and Child Embrace</div>
+        <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/mother-and-child-embrace-kira-muse.jpg" alt="Mother and Child Embrace by Kira Muse" loading="lazy" decoding="async"><span class="image-fallback" hidden>Preview unavailable — select View &amp; Purchase to see the artwork.</span></div>
         <div class="art-card-body">
           <h3 class="art-card-title">Mother and Child Embrace</h3>
           <a href="https://fineartamerica.com/featured/mother-and-child-embrace-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
       <article class="art-card">
-        <div class="art-card-image">Cozy Laundry Day in the Living Room</div>
+        <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/cozy-laundry-day-in-the-living-room-kira-muse.jpg" alt="Cozy Laundry Day in the Living Room by Kira Muse" loading="lazy" decoding="async"><span class="image-fallback" hidden>Preview unavailable — select View &amp; Purchase to see the artwork.</span></div>
         <div class="art-card-body">
           <h3 class="art-card-title">Cozy Laundry Day in the Living Room</h3>
           <a href="https://fineartamerica.com/featured/cozy-laundry-day-in-the-living-room-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
         </div>
       </article>
       <article class="art-card">
-        <div class="art-card-image">Electric Hearts</div>
+        <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/electric-hearts-kira-muse.jpg" alt="Electric Hearts by Kira Muse" loading="lazy" decoding="async"><span class="image-fallback" hidden>Preview unavailable — select View &amp; Purchase to see the artwork.</span></div>
         <div class="art-card-body">
           <h3 class="art-card-title">Electric Hearts</h3>
           <a href="https://fineartamerica.com/featured/electric-hearts-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View & Purchase</a>
@@ -109,6 +115,11 @@
     <div class="footer-bottom">© 2026 Kira Muse. All original artwork remains the sole property of the artist.</div>
   </footer>
   <script>
+    document.querySelectorAll('.art-card-image img').forEach(img => {
+      const fallback = () => { img.hidden = true; img.nextElementSibling.hidden = false; };
+      img.addEventListener('error', fallback);
+      if (img.complete && !img.naturalWidth) fallback();
+    });
     document.querySelectorAll('.nav a').forEach(link => {
       link.addEventListener('click', () => document.querySelector('.nav').classList.remove('open'));
     });
