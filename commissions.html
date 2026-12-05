@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="logo">KIRA <span>MUSE</span></a>
-      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
-      <nav class="nav">
+      <button type="button" class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      <nav class="nav" id="primary-navigation" aria-label="Main navigation">
         <a href="shop.html">Shop</a>
         <a href="residential.html">Residential</a>
         <a href="commercial.html">Commercial</a>
@@ -25,6 +26,7 @@
       </nav>
     </div>
   </header>
+<main id="main-content" tabindex="-1">
 
   <section class="hero" style="padding: 3.5rem 1.5rem 2rem;">
     <h1 class="hero-tagline">Commissions & Inquiries</h1>
@@ -37,19 +39,19 @@
       <form action="https://formspree.io/f/mqpqvkbb" method="POST">
         <input type="hidden" name="_subject" value="Kira Muse — Commission / Commercial Inquiry">
         <div class="form-group">
-          <label for="name">Your Name</label>
-          <input type="text" id="name" name="name" required>
+          <label for="name">Your Name (required)</label>
+          <input type="text" id="name" name="name" autocomplete="name" required>
         </div>
         <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required>
+          <label for="email">Email (required)</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
         </div>
         <div class="form-group">
           <label for="phone">Phone (optional)</label>
-          <input type="tel" id="phone" name="phone">
+          <input type="tel" id="phone" name="phone" autocomplete="tel">
         </div>
         <div class="form-group">
-          <label for="type">Inquiry Type</label>
+          <label for="type">Inquiry Type (required)</label>
           <select id="type" name="type" required>
             <option value="">Select one</option>
             <option value="Custom Original Commission">Custom Original Commission</option>
@@ -65,7 +67,7 @@
           <input type="text" id="location" name="location" placeholder="Columbia, SC or other">
         </div>
         <div class="form-group">
-          <label for="message">Tell us about the project or space</label>
+          <label for="message">Tell us about the project or space (required)</label>
           <textarea id="message" name="message" required placeholder="Room type, approximate size, mood, timeline, budget range if known..."></textarea>
         </div>
         <button type="submit" class="btn btn-primary" style="width:100%;">Send Inquiry</button>
@@ -81,15 +83,15 @@
       <form action="https://formspree.io/f/mqpqvkbb" method="POST">
         <input type="hidden" name="_subject" value="Kira Muse — Art Concierge Request">
         <div class="form-group">
-          <label for="c-name">Your Name</label>
-          <input type="text" id="c-name" name="name" required>
+          <label for="c-name">Your Name (required)</label>
+          <input type="text" id="c-name" name="name" autocomplete="name" required>
         </div>
         <div class="form-group">
-          <label for="c-email">Email</label>
-          <input type="email" id="c-email" name="email" required>
+          <label for="c-email">Email (required)</label>
+          <input type="email" id="c-email" name="email" autocomplete="email" required>
         </div>
         <div class="form-group">
-          <label for="space">Type of Space</label>
+          <label for="space">Type of Space (required)</label>
           <select id="space" name="space" required>
             <option value="">Select one</option>
             <option value="Living Room">Living Room</option>
@@ -117,7 +119,8 @@
     </div>
   </section>
 
-  <footer class="footer">
+  </main>
+<footer class="footer">
     <div class="footer-inner">
       <div>
         <h4>Kira Muse</h4>
@@ -142,10 +145,6 @@
     </div>
     <div class="footer-bottom">© 2026 Kira Muse. All original artwork remains the sole property of the artist.</div>
   </footer>
-  <script>
-    document.querySelectorAll('.nav a').forEach(link => {
-      link.addEventListener('click', () => document.querySelector('.nav').classList.remove('open'));
-    });
-  </script>
+  <script src="navigation.js"></script>
 </body>
 </html>

@@ -10,11 +10,12 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
   <header class="header">
     <div class="header-inner">
       <a href="index.html" class="logo">KIRA <span>MUSE</span></a>
-      <button class="mobile-toggle" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">☰</button>
-      <nav class="nav">
+      <button type="button" class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary-navigation">☰</button>
+      <nav class="nav" id="primary-navigation" aria-label="Main navigation">
         <a href="shop.html">Shop</a>
         <a href="residential.html">Residential</a>
         <a href="commercial.html">Commercial</a>
@@ -25,6 +26,7 @@
       </nav>
     </div>
   </header>
+<main id="main-content" tabindex="-1">
 
   <section class="hero" style="padding: 3.5rem 1.5rem 2.5rem;">
     <h1 class="hero-tagline">Residential Interiors</h1>
@@ -58,7 +60,8 @@
     </div>
   </section>
 
-  <footer class="footer">
+  </main>
+<footer class="footer">
     <div class="footer-inner">
       <div>
         <h4>Kira Muse</h4>
@@ -83,10 +86,6 @@
     </div>
     <div class="footer-bottom">© 2026 Kira Muse. All original artwork remains the sole property of the artist.</div>
   </footer>
-  <script>
-    document.querySelectorAll('.nav a').forEach(link => {
-      link.addEventListener('click', () => document.querySelector('.nav').classList.remove('open'));
-    });
-  </script>
+  <script src="navigation.js"></script>
 </body>
 </html>
