@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kira-muse.pages.dev/sitemap.xml
