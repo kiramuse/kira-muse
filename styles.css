@@ -475,3 +475,10 @@ main a:not(.btn) { text-decoration: underline; text-underline-offset: .15em; }
 .collections-grid { grid-template-columns: repeat(auto-fit,minmax(min(240px,100%),1fr)); }
 @media(max-width: 600px) { .section, .form-section { padding-left: 1rem; padding-right: 1rem; } .muse-main .muse-match-grid {grid-template-columns: repeat(auto-fit,minmax(min(220px,100%),1fr));} }
 @media(prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } .art-card:hover { transform:none; } }
+
+/* Website policy pages */
+.policy-links {display:flex; flex-wrap:wrap; justify-content:center; gap:1rem; margin:1rem auto 0;}
+.policy-links a {text-decoration:underline;text-underline-offset:.15em;}
+.policy-copy {max-width:780px;overflow-wrap:anywhere;}
+.policy-copy h2 {font-size:1.45rem;margin:1.65rem 0 .6rem;}
+.policy-copy p {margin:0 0 1rem;}
