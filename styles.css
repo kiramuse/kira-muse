@@ -388,7 +388,8 @@ img {
   gap: 2rem;
 }
 
-.footer h4 {
+.footer h4,
+.footer h2 {
   color: var(--warm-ivory);
   font-size: 0.95rem;
   margin-bottom: 1rem;
