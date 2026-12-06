@@ -483,3 +483,14 @@ main a:not(.btn) { text-decoration: underline; text-underline-offset: .15em; }
 .policy-copy {max-width:780px;overflow-wrap:anywhere;}
 .policy-copy h2 {font-size:1.45rem;margin:1.65rem 0 .6rem;}
 .policy-copy p {margin:0 0 1rem;}
+
+/* Optional analytics: accessible, equally prominent choices. */
+.muse-analytics-panel[hidden] { display:none; }
+.muse-analytics-panel { position:fixed; z-index:1000; bottom:1rem; left:1rem; right:1rem; width:auto; max-width:35rem; margin:0 auto; padding:1rem; background:#fffaf4; color:#352b29; border:1px solid #9b8276; border-radius:0.5rem; box-shadow:0 4px 24px #352b2930; font:inherit; }
+.muse-analytics-panel p { margin:0 0 .6rem; font-size:.9rem; line-height:1.5; }
+.muse-analytics-panel a { color:#352b29; text-decoration:underline; }
+.muse-analytics-actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+.muse-analytics-actions button { flex:1 1 8rem; min-height:44px; padding:.55rem .75rem; border:1px solid #352b29; border-radius:.2rem; color:#352b29; background:#fff; font:inherit; cursor:pointer; }
+.muse-analytics-actions button:hover { background:#eee7df; }
+.muse-analytics-preferences { display:inline-block; min-height:44px; padding:.5rem; background:transparent; color:inherit; border:0; text-decoration:underline; font:inherit; cursor:pointer; }
+.muse-analytics-panel button:focus-visible,.muse-analytics-panel a:focus-visible { outline:3px solid #352b29; outline-offset:2px; }
