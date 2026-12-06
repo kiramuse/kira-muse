@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shop Art Prints, Pillows, Totes &amp; Gifts | Kira Muse</title>
-<meta name="description" content="Explore contemporary wall art prints, throw pillows, fleece blankets, tote bags, coffee mugs and spiral notebooks featuring Kira Muse artwork.">
+  <title>Shop Original Art, Prints &amp; Lifestyle Décor | Kira Muse</title>
+<meta name="description" content="Explore selected original paintings, contemporary wall art prints, throw pillows, fleece blankets, tote bags, coffee mugs and spiral notebooks by Kira Muse.">
 <link rel="canonical" href="https://kira-muse.pages.dev/shop">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kira Muse">
-<meta property="og:title" content="Shop Art Prints, Pillows, Totes &amp; Gifts | Kira Muse">
-<meta property="og:description" content="Explore contemporary wall art prints, throw pillows, fleece blankets, tote bags, coffee mugs and spiral notebooks featuring Kira Muse artwork.">
+<meta property="og:title" content="Shop Original Art, Prints &amp; Lifestyle Décor | Kira Muse">
+<meta property="og:description" content="Explore selected original paintings, contemporary wall art prints, throw pillows, fleece blankets, tote bags, coffee mugs and spiral notebooks by Kira Muse.">
 <meta property="og:url" content="https://kira-muse.pages.dev/shop">
 <meta property="og:image" content="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/her-crown-kira-muse.jpg">
 <meta property="og:image:alt" content="Her Crown by Kira Muse">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Shop Art Prints, Pillows, Totes &amp; Gifts | Kira Muse">
-<meta name="twitter:description" content="Explore contemporary wall art prints, throw pillows, fleece blankets, tote bags, coffee mugs and spiral notebooks featuring Kira Muse artwork.">
+<meta name="twitter:title" content="Shop Original Art, Prints &amp; Lifestyle Décor | Kira Muse">
+<meta name="twitter:description" content="Explore selected original paintings, contemporary wall art prints, throw pillows, fleece blankets, tote bags, coffee mugs and spiral notebooks by Kira Muse.">
 <meta name="twitter:image" content="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/her-crown-kira-muse.jpg">
 <meta name="twitter:image:alt" content="Her Crown by Kira Muse">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,6 +27,14 @@
     .art-card-image img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .art-card-image img[hidden], .image-fallback[hidden] { display: none; }
     .image-fallback { padding: 1rem; }
+    .original-feature { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; max-width: 920px; margin: 0 auto; }
+    .original-feature .art-card-image { height: auto; aspect-ratio: 8 / 11; }
+    .original-feature .art-card-body { padding: clamp(1.25rem, 4vw, 3rem); }
+    .original-feature .art-card-title { font-size: clamp(1.6rem, 3.5vw, 2.3rem); }
+    .original-kicker { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .75rem; }
+    .original-feature .art-card-body p { margin-bottom: 1rem; }
+    .original-note { margin-top: 1.5rem; }
+    @media (max-width: 640px) { .original-feature { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -49,12 +57,30 @@
 <main id="main-content" tabindex="-1">
 
   <section class="hero" style="padding: 3.5rem 1.5rem 2.5rem;">
-    <h1 class="hero-tagline">Art Prints &amp; Lifestyle Décor</h1>
-    <p class="hero-sub">Explore art prints and lifestyle products on Fine Art America / Pixels. Check current sizes, materials, framing, prices and availability before checkout. Original paintings are not currently for sale.</p>
+    <h1 class="hero-tagline">Original Art, Prints &amp; Lifestyle Décor</h1>
+    <p class="hero-sub">Explore selected original artwork, art prints and lifestyle products on Fine Art America / Pixels. Check current sizes, materials, framing, prices and availability before purchase.</p>
     <div class="hero-buttons">
       <a href="https://fineartamerica.com/profiles/kira-muse" class="btn btn-primary" target="_blank" rel="noopener">Open Full Catalog on Pixels</a>
+      <a href="#originals" class="btn btn-secondary">Original Art</a>
       <a href="#lifestyle" class="btn btn-secondary">Lifestyle &amp; Gifts</a>
     </div>
+  </section>
+
+  <section class="section original-collection" id="originals" aria-labelledby="originals-title">
+    <h2 class="section-title" id="originals-title">Original Art Collection</h2>
+    <p class="section-intro">Discover one-of-a-kind works by Kira Muse, created to bring character and individuality to your space.</p>
+    <article class="art-card original-feature">
+      <div class="art-card-image"><img src="https://images.fineartamerica.com/images/artworkimages/mediumlarge/3/unapologetically-her-kira-muse.jpg" alt="Unapologetically Her, an original figurative painting by Kira Muse with a green backdrop and textured white drapery" loading="lazy" decoding="async"><span class="image-fallback" hidden>View the original artwork photograph on its Fine Art America listing.</span></div>
+      <div class="art-card-body">
+        <p class="original-kicker">Original artwork · Statement piece</p>
+        <h3 class="art-card-title">Unapologetically Her</h3>
+        <p class="art-card-meta">Approx. 32 × 44 inches · Portrait orientation</p>
+        <p>Rich earth tones, a muted green backdrop and sculptural white drapery celebrate feminine strength, individuality and self-acceptance.</p>
+        <p class="art-card-meta">Contains artistic nudity. Original purchase inquiries and selected print options are handled through the listing; confirm current availability and pricing there.</p>
+        <a href="https://fineartamerica.com/featured/unapologetically-her-kira-muse.html" class="btn btn-primary" target="_blank" rel="noopener">View Artwork &amp; Purchase Details</a>
+      </div>
+    </article>
+    <p class="section-intro original-note">Dimensions are approximate. Artwork photography is not artistically retouched; color may vary with lighting and screen settings.</p>
   </section>
 
   <section class="section" id="lifestyle">
