@@ -1,0 +1,16 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:kira-muse.pages.dev:website-guide",
+      "displayName": "Kira Muse public artwork and shopping guide",
+      "type": "text/plain",
+      "url": "https://kira-muse.pages.dev/llms.txt",
+      "description": "Read-only Markdown-formatted guide to Kira Muse's public artwork collections, home and commercial décor, shopping links, and art recommendation resources. Does not provide live inventory, checkout automation, or an agent API.",
+      "representativeQueries": [
+        "Where can I browse Kira Muse original paintings and prints?",
+        "Where can I find Kira Muse art for a home or office?",
+        "How do I find artwork recommendations or contact Kira Muse?"
+      ]
+    }
+  ]
+}
