@@ -77,6 +77,69 @@
   document.addEventListener("click", recordMerchandiseClick);
   document.addEventListener("auxclick", recordMerchandiseClick);
 
+
+  function installInquiryTracking(doc, canTrack, send, request, formData) {
+  const endpoint="https://formspree.io/f/mqpqvkbb";
+  const categories=new Map([
+    ["Kira Muse — Commission / Commercial Inquiry","partnership_commercial"],
+    ["Kira Muse — Art Concierge Request","art_recommendation"]
+  ]);
+  for(const form of doc.querySelectorAll('form[method="POST"]')){
+    if(form.getAttribute("action")!==endpoint)continue;
+    const subject=form.querySelector('input[name="_subject"]');
+    const category=subject&&categories.get(subject.value);
+    const button=form.querySelector('button[type="submit"]');
+    if(!category||!button)continue;
+    let pending=false, standard=false;
+    const status=doc.createElement("p");
+    status.className="form-note";
+    status.setAttribute("role","status");
+    status.setAttribute("aria-live","polite");
+    const fallback=doc.createElement("button");
+    fallback.type="button";fallback.className="btn btn-secondary";
+    fallback.textContent="Use standard submission instead";
+    fallback.hidden=true;
+    button.after(status,fallback);
+    fallback.addEventListener("click",()=>{
+      standard=true;fallback.hidden=true;
+      status.textContent="Standard submission selected. If you already received confirmation, do not send again.";
+      button.focus();
+    });
+    form.addEventListener("submit",async event=>{
+      if(pending){event.preventDefault();return;}
+      if(standard||!canTrack())return;
+      if(event.defaultPrevented)return;
+      event.preventDefault();
+      pending=true;button.disabled=true;fallback.hidden=true;
+      status.textContent="Sending your inquiry…";
+      try {
+        const response=await request(endpoint,{method:"POST",body:formData(form),headers:{Accept:"application/json"},credentials:"omit",redirect:"error"});
+        if(!response.ok) {
+          status.textContent="Your inquiry was not confirmed. Please check your details or use standard submission.";
+          fallback.hidden=false;
+          return;
+        }
+        const result=await response.json();
+        if(!result||result.ok!==true||result.error||(Array.isArray(result.errors)&&result.errors.length)){
+          status.textContent="We could not confirm your inquiry. If you received confirmation, do not send it again. Otherwise, use standard submission if needed.";
+          fallback.hidden=false;
+          return;
+        }
+        status.textContent="Thank you! Your inquiry was received. Response times may vary.";
+        form.reset();
+        try {if(canTrack())send(category);}catch(_){/* Analytics never changes a successful submission. */}
+      }catch(_){
+        status.textContent="We could not confirm delivery. If you received confirmation, do not send again. Otherwise, use standard submission if needed.";
+        fallback.hidden=false;
+      }finally{pending=false;button.disabled=false;}
+    });
+  }
+}
+  installInquiryTracking(document,
+    () => loaded && choice === "granted" && !window[disableKey] && navigator.globalPrivacyControl !== true && typeof window.gtag === "function",
+    category => window.gtag("event", "inquiry_success", {send_to:id, inquiry_category:category}),
+    (url, options) => fetch(url, options), form => new FormData(form));
+
   const panel = document.createElement("section");
   panel.className = "muse-analytics-panel";
   panel.setAttribute("aria-label","Optional website analytics");
@@ -84,7 +147,7 @@
   const title = document.createElement("p");
   const strong = document.createElement("strong"); strong.textContent = "Your analytics preferences"; title.append(strong);
   const copy = document.createElement("p");
-  copy.textContent = "Optional Google Analytics helps us understand visits and shopping-link clicks. Allow analytics or decline. Either choice lets you use the website. ";
+  copy.textContent = "Optional Google Analytics helps us understand visits, shopping-link clicks and confirmed inquiry submissions. Allow analytics or decline. Either choice lets you use the website. ";
   const policy = document.createElement("a"); policy.href = "/privacy"; policy.textContent = "Privacy policy."; copy.append(policy);
   const actions = document.createElement("div"); actions.className = "muse-analytics-actions";
   const allow = document.createElement("button"); allow.type="button"; allow.textContent="Allow analytics";
