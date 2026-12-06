@@ -47,6 +47,36 @@
     script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
     document.head.append(script);
   }
+
+  /* Merchandise collection interest; existing GA4 click rules handle storefront and artwork. */
+  const merchandiseTypes = new Map([
+    ["tote bags", "tote_bags"], ["throw pillows", "throw_pillows"],
+    ["fleece blankets", "fleece_blankets"], ["coffee mugs", "coffee_mugs"],
+    ["spiral notebooks", "spiral_notebooks"]
+  ]);
+  function recordMerchandiseClick(event) {
+    if (!loaded || choice !== "granted" || window[disableKey] ||
+        navigator.globalPrivacyControl === true || typeof window.gtag !== "function") return;
+    if (event.type === "auxclick" && event.button !== 1) return;
+    const link = event.target instanceof Element ? event.target.closest("a[href]") : null;
+    if (!link) return;
+    try {
+      const url = new URL(link.href);
+      if (url.protocol !== "https:" || url.hostname !== "pixels.com") return;
+      const match = /^\/profiles\/kira-muse\/shop\/([^/]+)\/?$/.exec(url.pathname);
+      if (!match) return;
+      const category = merchandiseTypes.get(decodeURIComponent(match[1]).replace(/\+/g, " ").toLowerCase());
+      if (!category) return;
+      window.gtag("event", "merchandise_click", {
+        send_to: id, merchandise_category: category,
+        link_url: url.origin + url.pathname, link_domain: url.hostname,
+        outbound: true
+      });
+    } catch (_) { /* Never interfere with shopping navigation. */ }
+  }
+  document.addEventListener("click", recordMerchandiseClick);
+  document.addEventListener("auxclick", recordMerchandiseClick);
+
   const panel = document.createElement("section");
   panel.className = "muse-analytics-panel";
   panel.setAttribute("aria-label","Optional website analytics");
