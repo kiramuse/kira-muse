@@ -1,5 +1,6 @@
 import concurrent.futures
 import hashlib
+import json
 import re
 import difflib
 import pathlib
@@ -29,8 +30,12 @@ class Page(HTMLParser):
         self.images = []
         self.headings = []
         self.current_heading = None
+        self.ld = []
+        self.ld_buffer = None
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "script" and a.get("type") == "application/ld+json":
+            self.ld_buffer = ""
         if tag == "meta" and a.get("name", "").lower() == "description":
             self.metadata.append(a.get("content", ""))
         if tag == "img":
@@ -44,9 +49,14 @@ class Page(HTMLParser):
             self.noindex = True
 
     def handle_data(self, data):
+        if self.ld_buffer is not None:
+            self.ld_buffer += data
         if self.current_heading:
             self.headings[-1][1] += data
     def handle_endtag(self, tag):
+        if tag == 'script' and self.ld_buffer is not None:
+            self.ld.append(json.loads(self.ld_buffer))
+            self.ld_buffer = None
         if tag == self.current_heading:
             self.current_heading = None
 
@@ -74,12 +84,12 @@ def verify_page(url):
         source = local.read_bytes()
         expected = Page()
         expected.feed(source.decode("utf-8"))
-        if (page.metadata, page.images, page.headings) != (expected.metadata, expected.images, expected.headings):
-            raise ValueError("live SEO metadata, artwork images or headings differ from source")
+        if (page.metadata, page.images, page.headings, page.ld) != (expected.metadata, expected.images, expected.headings, expected.ld):
+            raise ValueError("live SEO metadata, artwork images, headings or JSON-LD differ from source")
         if normalize_html(raw) != normalize_html(source):
             # This is not a byte-for-byte deployment pass. Surface the distinction.
             print("NOTICE", url, "HTML bytes differ; SEO fields and image references match", flush=True)
-        return (True, url, "HTTP 200; canonical, metadata, headings and image references match")
+        return (True, url, "HTTP 200; canonical, metadata, headings, image references and JSON-LD match")
     except Exception as exc:
         return (False, url, str(exc))
 

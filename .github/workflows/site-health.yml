@@ -16,5 +16,7 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Source SEO and crawler diagnostics
+        run: python3 scripts/seo-audit.py
       - name: Verify live website against repository
         run: python3 scripts/site-health.py
