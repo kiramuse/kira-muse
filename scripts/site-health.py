@@ -19,6 +19,8 @@ def get(url):
     with urllib.request.urlopen(request, timeout=15) as response:
         if response.status != 200:
             raise ValueError(f"HTTP {response.status}: {url}")
+        if url.endswith(("sitemap.xml", "robots.txt")):
+            print("FETCH DIAGNOSTIC", url, "final", response.geturl(), "headers", {k: response.headers.get(k) for k in ("Content-Type", "Cache-Control", "Content-Encoding", "X-Robots-Tag", "CF-Cache-Status")}, flush=True)
         return response.read(), response.geturl(), response.headers.get_content_type(), response.headers.get("X-Robots-Tag", "")
 
 class Page(HTMLParser):
@@ -89,6 +91,8 @@ def verify_page(url):
         if normalize_html(raw) != normalize_html(source):
             # This is not a byte-for-byte deployment pass. Surface the distinction.
             print("NOTICE", url, "HTML bytes differ; SEO fields and image references match", flush=True)
+            for line in list(difflib.unified_diff(normalize_html(source).splitlines(), normalize_html(raw).splitlines(), n=1))[:30]:
+                print("HTML DIFF", line[:500], flush=True)
         return (True, url, "HTTP 200; canonical, metadata, headings, image references and JSON-LD match")
     except Exception as exc:
         return (False, url, str(exc))
