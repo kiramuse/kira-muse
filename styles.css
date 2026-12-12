@@ -494,3 +494,7 @@ main a:not(.btn) { text-decoration: underline; text-underline-offset: .15em; }
 .muse-analytics-actions button:hover { background:#eee7df; }
 .muse-analytics-preferences { display:inline-block; min-height:44px; padding:.5rem; background:transparent; color:inherit; border:0; text-decoration:underline; font:inherit; cursor:pointer; }
 .muse-analytics-panel button:focus-visible,.muse-analytics-panel a:focus-visible { outline:3px solid #352b29; outline-offset:2px; }
+
+/* Prevent empty inquiry status from shifting the form; improve mobile footer targets. */
+.form-note[role="status"]:empty { display:none; }
+@media (max-width: 900px) { .footer > p > a, .policy-links a { display:inline-flex; align-items:center; min-height:44px; } }
