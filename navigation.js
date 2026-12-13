@@ -82,7 +82,9 @@
   const endpoint="https://formspree.io/f/mqpqvkbb";
   const categories=new Map([
     ["Kira Muse — Commission / Commercial Inquiry","partnership_commercial"],
-    ["Kira Muse — Art Concierge Request","art_recommendation"]
+    ["Kira Muse — Art Concierge Request","art_recommendation"],
+    ["Kira Muse — Purchase inquiry: Grace in Bloom","original_grace_in_bloom"],
+    ["Kira Muse — Purchase inquiry: Before the World Sees Her","original_before_the_world_sees_her"]
   ]);
   for(const form of doc.querySelectorAll('form[method="POST"]')){
     if(form.getAttribute("action")!==endpoint)continue;
